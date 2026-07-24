@@ -8,6 +8,7 @@ find_package(PkgConfig REQUIRED)
 find_package(verilator REQUIRED)
 
 pkg_check_modules(libftdi REQUIRED IMPORTED_TARGET libftdi)
+pkg_check_modules(libudev REQUIRED IMPORTED_TARGET "libudev>=221")
 
 add_executable(client
     basic_bus.cpp
@@ -19,6 +20,7 @@ add_executable(client
     runner.cpp
     spi_bus.cpp
     test_set.cpp
+    tiny_tapeout_spi.cpp
     unicode.cpp
     verilator_context.cpp
     verilator_spi.cpp
@@ -34,6 +36,7 @@ target_link_libraries(client PRIVATE
     ICU::data
     lyra
     PkgConfig::libftdi
+    PkgConfig::libudev
 )
 target_link_options(client PRIVATE $<$<CONFIG:Release>:-flto>)
 if(SPI_BUS_DEBUG)

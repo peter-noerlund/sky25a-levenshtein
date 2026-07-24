@@ -22,7 +22,8 @@ public:
     enum class Device
     {
         Verilator,
-        Icestick
+        Icestick,
+        TinyTapeout
     };
     struct Config
     {

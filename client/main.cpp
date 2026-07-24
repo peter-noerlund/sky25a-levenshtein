@@ -19,7 +19,7 @@ int main(int argc, char** argv)
     tt09_levenshtein::Runner::Config config;
 
     auto cli = lyra::cli()
-        | lyra::opt(interfaceName, "DEVICE")["-i"]["--interface"]("Interface (verilator, icestick)").choices("verilator", "icestick")
+        | lyra::opt(interfaceName, "DEVICE")["-i"]["--interface"]("Interface (verilator, icestick, tinytapeout)").choices("verilator", "icestick", "tinytapeout")
         | lyra::opt(chipSelectName, "PIN")["-c"]["--chip-select"]("Memory chip select pin (cs, cs2, cs3)").choices("cs", "cs2", "cs3")
         | lyra::opt(vcdPath, "FILE")["-v"]["--vcd-file"]("Create VCD file")
         | lyra::opt(config.dictionaryPath, "FILE")["-d"]["--dictionary"]("Dictionary")
@@ -50,6 +50,10 @@ int main(int argc, char** argv)
     if (interfaceName == "icestick")
     {
         device = tt09_levenshtein::Runner::Device::Icestick;
+    }
+    else if (interfaceName == "tinytapeout")
+    {
+        device = tt09_levenshtein::Runner::Device::TinyTapeout;
     }
     else
     {
