@@ -235,10 +235,10 @@ Next, you can run the test tool:
 
 ```sh
 # Machdyne QQSPI PSRAM
-./build/client/client --interface tt --test --verify-dictionary --verify-search
+./build/client/client --interface tinytapeout --cs cs --test --verify-dictionary --verify-search
 
 # mole99 PSRAM
-./build/client/client --interface tt --cs cs2 --test --verify-dictionary --verify-search
+./build/client/client --interface tinytapeout --cs cs2 --test --verify-dictionary --verify-search
 ```
 
 This will load 1024 words of random length and characters into the SRAM and then perform a bunch of searches, verifying that the returned result is correct.
