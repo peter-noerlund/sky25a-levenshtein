@@ -10,7 +10,9 @@ module top
         input wire SS,
 
         inout wire [7:0] PMOD,
-        output wire LED_G
+        output wire LED_R,
+        output wire LED_G,
+        output wire LED_B
     );
 
     wire clk;
@@ -29,7 +31,9 @@ module top
 
     assign rst_n = clk_locked;
 
-    assign LED_G = clk_locked;
+    assign LED_R = 1'b1;
+    assign LED_G = ~clk_locked;
+    assign LED_B = 1'b1;
 
     pll pll(
         .clock_in(ICE_CLK),

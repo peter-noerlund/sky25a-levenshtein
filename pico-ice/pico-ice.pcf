@@ -1,18 +1,18 @@
 # PICO-ICE_CLK
 
-set_io  --warn-no-port  MISO    27
-set_io  --warn-no-port  SS      25
-set_io  --warn-no-port  SCK     21
-set_io  --warn-no-port  MOSI    19
+set_io  --warn-no-port  MISO    27  # ICE27, RP0, SPI0 RX
+set_io  --warn-no-port  SS      25  # ICE25, RP1, SPI0 CSn
+set_io  --warn-no-port  SCK     21  # ICE21, RP2, SPI0 SCK
+set_io  --warn-no-port  MOSI    19  # ICE19, RP3, SPI0 TX
 
 
 # Clock
 set_io --warn-no-port ICE_CLK   35
-set_frequency ICE_CLK 12
+set_frequency ICE_CLK 48
 
-#set_io --warn-no-port   LED_R   39
-set_io --warn-no-port   LED_G   40
-#set_io --warn-no-port   LED_B   41
+set_io --warn-no-port   LED_G   39
+set_io --warn-no-port   LED_B   40
+set_io --warn-no-port   LED_R   41
 
 # Probably incorrect
 set_io --warn-no-port   PMOD[0] 28
