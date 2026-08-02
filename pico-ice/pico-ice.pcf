@@ -14,12 +14,12 @@ set_io --warn-no-port   LED_G   39
 set_io --warn-no-port   LED_B   40
 set_io --warn-no-port   LED_R   41
 
-# Probably incorrect
-set_io --warn-no-port   PMOD[0] 28
-set_io --warn-no-port   PMOD[1] 32
-set_io --warn-no-port   PMOD[2] 36
-set_io --warn-no-port   PMOD[3] 42
-set_io --warn-no-port   PMOD[4] 31
-set_io --warn-no-port   PMOD[5] 34
-set_io --warn-no-port   PMOD[6] 38
-set_io --warn-no-port   PMOD[7] 43
+# PMOD
+set_io --warn-no-port   PMOD[0] 43
+set_io --warn-no-port   PMOD[1] 38
+set_io --warn-no-port   PMOD[2] 34
+set_io --warn-no-port   PMOD[3] 31
+set_io --warn-no-port   PMOD[4] 42
+set_io --warn-no-port   PMOD[5] 36
+set_io --warn-no-port   PMOD[6] 32
+set_io --warn-no-port   PMOD[7] 28
