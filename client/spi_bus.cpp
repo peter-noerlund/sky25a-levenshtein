@@ -39,7 +39,7 @@ asio::awaitable<std::byte> SpiBus::execute(std::uint32_t command)
         std::array<std::byte, 4> buffer;
 
 #ifdef SPI_BUS_DEBUG
-        fmt::print("\033[33m{:02x} {:02x} {:02x} {:02x}\033[0m", std::to_integer<std::uint8_t>(buffer[0]), std::to_integer<std::uint8_t>(buffer[1]), std::to_integer<std::uint8_t>(buffer[2]), std::to_integer<std::uint8_t>(buffer[3]));
+        fmt::print("\033[33m{:02x} {:02x} {:02x} {:02x}\033[0m", std::to_integer<std::uint8_t>(data[0]), std::to_integer<std::uint8_t>(data[1]), std::to_integer<std::uint8_t>(data[2]), std::to_integer<std::uint8_t>(data[3]));
 #endif // SPI_BUS_DEBUG
 
         co_await m_spi.xmit(data, buffer);

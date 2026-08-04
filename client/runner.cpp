@@ -4,6 +4,7 @@
 #include "context.h"
 #include "icestick_spi.h"
 #include "levenshtein.h"
+#include "pico_ice_spi.h"
 #include "real_context.h"
 #include "spi.h"
 #include "spi_bus.h"
@@ -70,6 +71,11 @@ void Runner::run(const Config& config)
         case Device::Icestick:
             context = std::make_unique<RealContext>();
             spi = std::make_unique<IcestickSpi>(*context);
+            break;
+
+        case Device::PicoIce:
+            context = std::make_unique<RealContext>();
+            spi = std::make_unique<PicoIceSpi>(*context);
             break;
 
         case Device::TinyTapeout:

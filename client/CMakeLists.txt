@@ -13,9 +13,11 @@ pkg_check_modules(libudev REQUIRED IMPORTED_TARGET "libudev>=221")
 add_executable(client
     basic_bus.cpp
     client.cpp
+    icestick_spi.cpp
     levenshtein.cpp
     main.cpp
-    icestick_spi.cpp
+    micropython_spi.cpp
+    pico_ice_spi.cpp
     real_context.cpp
     runner.cpp
     spi_bus.cpp

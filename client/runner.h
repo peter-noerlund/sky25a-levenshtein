@@ -23,6 +23,7 @@ public:
     {
         Verilator,
         Icestick,
+        PicoIce,
         TinyTapeout
     };
     struct Config
